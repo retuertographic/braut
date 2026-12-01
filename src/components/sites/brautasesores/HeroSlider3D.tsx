@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { BgPreload } from "./BgPreload";
 import { responsiveBg } from "./data";
 
 type Slide = { image: string; content: ReactNode };
@@ -45,6 +46,7 @@ export function HeroSlider3D() {
 
   return (
     <section aria-roledescription="carousel" aria-label="Destacados">
+      <BgPreload name="mesa_slider_3" />
       <div className="bx-slider">
         {SLIDES.map((slide, i) => {
           const pos = i === active ? "is-active" : i === (active + n - 1) % n ? "is-prev" : "is-next";

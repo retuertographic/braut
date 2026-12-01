@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { BgPreload } from "./BgPreload";
 import { ASSET, responsiveBg } from "./data";
 
 const WORDS = ["Autónomos", "Pymes", "Emprendedores"];
@@ -44,6 +45,7 @@ export function PageHero() {
   const { text, selected, word } = useTypedWord();
   return (
     <section className="bx-pagehero bx-rbg" style={responsiveBg("sin-titulo-2")}>
+      <BgPreload name="sin-titulo-2" />
       <div className="bx-pagehero-overlay" />
       <div className="bx-pagehero-shape" aria-hidden="true">
         <svg viewBox="0 0 1000 99" preserveAspectRatio="none">

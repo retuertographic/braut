@@ -9,6 +9,7 @@ import { FaArrowCircleRight } from "react-icons/fa";
 import { ASSET } from "@/components/sites/brautasesores/data";
 import { PageHero } from "@/components/sites/brautasesores/PageHero";
 import { FormSection } from "@/components/sites/brautasesores/services/ServiceBlocks";
+import { FAQ } from "@/components/sites/brautasesores/services/faq";
 import { ServicesFaqTabs } from "@/components/sites/brautasesores/services/ServicesFaqTabs";
 import { ShareSection } from "@/components/sites/brautasesores/ShareSection";
 
@@ -67,6 +68,17 @@ export default function Servicios() {
     <>
       <JsonLd
         data={breadcrumbJsonLd([{ name: "Servicios", path: "/servicios" }])}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: FAQ.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }}
       />
       <PageHero />
 

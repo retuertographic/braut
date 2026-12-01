@@ -1,3 +1,4 @@
+import { BgPreload } from "../BgPreload";
 import { responsiveBg } from "../data";
 
 type Props = { title: string; html: string };
@@ -7,6 +8,7 @@ export function LegalPage({ title, html }: Props) {
   return (
     <>
       <section className="bxl-hero bx-rbg" style={responsiveBg("pattern")}>
+        <BgPreload name="pattern" />
         <div className="bx-container">
           <h1>{title}</h1>
         </div>

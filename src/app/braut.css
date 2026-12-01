@@ -1628,14 +1628,26 @@ a.bx-iconlist-item:hover .bx-iconlist-title {
   white-space: nowrap;
 }
 
-/* Responsive backgrounds: lighter 960px image on phones */
+/* Responsive backgrounds: AVIF with WebP fallback, lighter 960px image on phones */
 .bx-rbg {
-  background-image: var(--bg);
+  background-image: var(--bg-fb);
 }
 
 @media (max-width: 767px) {
   .bx-rbg {
-    background-image: var(--bg-m, var(--bg));
+    background-image: var(--bg-fb-m, var(--bg-fb));
+  }
+}
+
+@supports (background-image: image-set(url("x.avif") type("image/avif"))) {
+  .bx-rbg {
+    background-image: var(--bg);
+  }
+
+  @media (max-width: 767px) {
+    .bx-rbg {
+      background-image: var(--bg-m, var(--bg));
+    }
   }
 }
 

@@ -4,12 +4,21 @@ import type React from "react";
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 export const ASSET = `${BASE_PATH}/sites/brautasesores`;
 
-/* Inline CSS vars for a background with a lighter 960px variant on mobile (see .bx-rbg). */
-export function responsiveBg(name: string, hasMobile = true): React.CSSProperties {
-  const full = `url(${ASSET}/${name}.webp)`;
+/*
+ * Inline CSS vars for a background with AVIF (+ WebP fallback) and a lighter 960px variant on
+ * phones; see .bx-rbg in braut.css. Names without an AVIF version pass avif=false.
+ */
+export function responsiveBg(name: string, hasMobile = true, avif = true): React.CSSProperties {
+  const set = (file: string) =>
+    avif
+      ? `image-set(url(${ASSET}/${file}.avif) type("image/avif"), url(${ASSET}/${file}.webp) type("image/webp"))`
+      : `url(${ASSET}/${file}.webp)`;
+  const mobile = hasMobile ? `${name}-960` : name;
   return {
-    ["--bg" as string]: full,
-    ["--bg-m" as string]: hasMobile ? `url(${ASSET}/${name}-960.webp)` : full,
+    ["--bg" as string]: set(name),
+    ["--bg-m" as string]: set(mobile),
+    ["--bg-fb" as string]: `url(${ASSET}/${name}.webp)`,
+    ["--bg-fb-m" as string]: `url(${ASSET}/${mobile}.webp)`,
   } as React.CSSProperties;
 }
 

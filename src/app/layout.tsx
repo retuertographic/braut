@@ -26,51 +26,64 @@ const montserrat = Montserrat({
   weight: ["400", "500", "700"],
 });
 
+/* Only the main Montserrat weights are preloaded; secondary families load on demand where a page uses them. */
 /* Extra Montserrat weights (thin title, semibold plan card) used on the service pages. */
-const montserratExtra = Montserrat({ variable: "--font-montserrat-extra", subsets: ["latin"], weight: ["100", "300", "600", "800", "900"] });
+const montserratExtra = Montserrat({
+  variable: "--font-montserrat-extra",
+  subsets: ["latin"],
+  weight: ["100", "300", "600", "800", "900"],
+  preload: false,
+});
 
-const poppins = Poppins({ variable: "--font-poppins", subsets: ["latin"], weight: ["400"] });
+const poppins = Poppins({ variable: "--font-poppins", subsets: ["latin"], weight: ["400"], preload: false });
 
 const openSans = Open_Sans({
   variable: "--font-open-sans",
   subsets: ["latin"],
   weight: ["400", "500", "700"],
+  preload: false,
 });
 
 const heebo = Heebo({
   variable: "--font-heebo",
   subsets: ["latin"],
   weight: ["700"],
+  preload: false,
 });
 
 const archivoNarrow = Archivo_Narrow({
   variable: "--font-archivo-narrow",
   subsets: ["latin"],
   weight: ["700"],
+  preload: false,
 });
 
 const varelaRound = Varela_Round({
   variable: "--font-varela-round",
   subsets: ["latin"],
   weight: ["400"],
+  preload: false,
 });
 
 const lato = Lato({
   variable: "--font-lato",
   subsets: ["latin"],
   weight: ["400", "700"],
+  preload: false,
 });
 
 const fjallaOne = Fjalla_One({
   variable: "--font-fjalla-one",
   subsets: ["latin"],
   weight: ["400"],
+  preload: false,
 });
 
 const nunito = Nunito({
   variable: "--font-nunito",
   subsets: ["latin"],
   weight: ["300", "400", "700"],
+  preload: false,
 });
 
 export const metadata: Metadata = {
