@@ -19,7 +19,7 @@ export function ServiceIntro({
         <div className="bxs-intro-box">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="bxs-intro-img" src={image} alt={title} width={900} height={400} />
-          <h4 className="bxs-intro-title">{title}</h4>
+          <h1 className="bxs-intro-title">{title}</h1>
           <p>{children}</p>
         </div>
       </div>

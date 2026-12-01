@@ -11,7 +11,11 @@ export function generateStaticParams() {
 
 export const metadata: Metadata = { robots: { index: false } };
 
-export default async function Page({ params }: { params: Promise<{ alias: string }> }) {
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ alias: string }>;
+}) {
   const { alias } = await params;
   const to = ALIASES[alias];
   if (!to) notFound();

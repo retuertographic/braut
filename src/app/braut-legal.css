@@ -10,7 +10,7 @@
   text-align: center;
 }
 
-.bxl-hero h2 {
+.bxl-hero h1 {
   color: #121c25;
   font-family: var(--font-montserrat-extra), var(--font-montserrat), sans-serif;
   font-size: 48px;
@@ -38,8 +38,8 @@
   margin: 0 0 16px;
 }
 
-.bxl-text h1,
-.braut-body .bxl-text h1 {
+.bxl-text h2,
+.braut-body .bxl-text h2 {
   margin: 0 0 8px;
   font-size: 40px;
   font-weight: 800;
@@ -69,7 +69,7 @@
   .bxl-hero {
     padding: 60px 0;
   }
-  .bxl-hero h2 {
+  .bxl-hero h1 {
     font-size: 30px;
     line-height: 46px;
   }
@@ -82,8 +82,8 @@
   .bxl-text p {
     font-size: 13px;
   }
-  .bxl-text h1,
-  .braut-body .bxl-text h1 {
+  .bxl-text h2,
+  .braut-body .bxl-text h2 {
     font-size: 35px;
     line-height: 42px;
   }

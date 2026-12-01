@@ -1,4 +1,4 @@
-import { ASSET } from "../data";
+import { responsiveBg } from "../data";
 
 type Props = { title: string; html: string };
 
@@ -6,9 +6,9 @@ type Props = { title: string; html: string };
 export function LegalPage({ title, html }: Props) {
   return (
     <>
-      <section className="bxl-hero" style={{ backgroundImage: `url(${ASSET}/pattern.jpg)` }}>
+      <section className="bxl-hero bx-rbg" style={responsiveBg("pattern")}>
         <div className="bx-container">
-          <h2>{title}</h2>
+          <h1>{title}</h1>
         </div>
       </section>
       <section className="bxl-body">

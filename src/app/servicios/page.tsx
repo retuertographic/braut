@@ -1,4 +1,9 @@
 import type { Metadata } from "next";
+import {
+  JsonLd,
+  breadcrumbJsonLd,
+  pageMetadata,
+} from "@/components/sites/brautasesores/seo";
 import Link from "next/link";
 import { FaArrowCircleRight } from "react-icons/fa";
 import { ASSET } from "@/components/sites/brautasesores/data";
@@ -7,13 +12,33 @@ import { FormSection } from "@/components/sites/brautasesores/services/ServiceBl
 import { ServicesFaqTabs } from "@/components/sites/brautasesores/services/ServicesFaqTabs";
 import { ShareSection } from "@/components/sites/brautasesores/ShareSection";
 
-export const metadata: Metadata = { title: "Servicios" };
+export const metadata: Metadata = pageMetadata({
+  title: "Servicios",
+  description:
+    "Servicios de BRAUT Asesores: política fiscal, altas censales, IVA/IGIC, Renta, Sociedades, recursos ante Hacienda, inspecciones y cuentas anuales. Asesoramiento integral online.",
+  path: "/servicios",
+});
 
 /* The source cards link to the alias URLs /autonomos, /pymes, /emprendedores; mapped to the local routes. */
 const CARDS = [
-  { name: "Autónomos", href: "/servicios/autonomos", image: "services-cover-pic-1.jpg", tone: "red" },
-  { name: "Pymes", href: "/servicios/pymes", image: "services-cover-pic-5.jpg", tone: "blue" },
-  { name: "Emprendedores", href: "/servicios/emprendedores", image: "services-cover-pic-6.jpg", tone: "dark" },
+  {
+    name: "Autónomos",
+    href: "/servicios/autonomos",
+    image: "services-cover-pic-1.webp",
+    tone: "red",
+  },
+  {
+    name: "Pymes",
+    href: "/servicios/pymes",
+    image: "services-cover-pic-5.webp",
+    tone: "blue",
+  },
+  {
+    name: "Emprendedores",
+    href: "/servicios/emprendedores",
+    image: "services-cover-pic-6.webp",
+    tone: "dark",
+  },
 ];
 
 const LIST_LEFT = [
@@ -40,11 +65,14 @@ const LIST_LEFT = [
 export default function Servicios() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([{ name: "Servicios", path: "/servicios" }])}
+      />
       <PageHero />
 
       <section className="bxs-heading">
         <div className="bx-container">
-          <h6>Servicios</h6>
+          <h1>Servicios</h1>
         </div>
       </section>
 
@@ -52,7 +80,10 @@ export default function Servicios() {
         <div className="bx-container bxs-cards-grid">
           {CARDS.map((card) => (
             <div className={`bxs-card bxs-card--${card.tone}`} key={card.name}>
-              <div className="bxs-card-bg" style={{ backgroundImage: `url(${ASSET}/${card.image})` }} />
+              <div
+                className="bxs-card-bg"
+                style={{ backgroundImage: `url(${ASSET}/${card.image})` }}
+              />
               <div className="bxs-card-overlay" />
               <div className="bxs-card-content">
                 <h4 className="bxs-card-title">
@@ -62,7 +93,11 @@ export default function Servicios() {
                   </Link>
                 </h4>
                 <div className="bxs-card-btn-wrap">
-                  <Link href={card.href} className="bxs-card-btn" aria-label={`Ver más: ${card.name}`}>
+                  <Link
+                    href={card.href}
+                    className="bxs-card-btn"
+                    aria-label={`Ver más: ${card.name}`}
+                  >
                     Ver más
                   </Link>
                 </div>
@@ -75,7 +110,8 @@ export default function Servicios() {
       <section className="bxs-list">
         <div className="bx-container">
           <h2 className="bxs-list-title">
-            BRAUT ASESORES&nbsp;ofrece todo tipo de servicios para el desarrollo de su actividad:
+            BRAUT ASESORES&nbsp;ofrece todo tipo de servicios para el desarrollo
+            de su actividad:
           </h2>
           <div className="bxs-list-row">
             <div className="bxs-list-text">
@@ -85,19 +121,34 @@ export default function Servicios() {
             </div>
             <div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="bxs-list-img" src={`${ASSET}/serv.jpg`} alt="Image" width={1098} height={734} />
+              <img
+                loading="lazy"
+                decoding="async"
+                className="bxs-list-img"
+                src={`${ASSET}/serv.webp`}
+                alt="Image"
+                width={1098}
+                height={734}
+              />
               <div className="bxs-list-text">
-                <p>4)&nbsp;Preparación de escritos dirigidos a la Administración Tributaria, recursos y reclamaciones.</p>
+                <p>
+                  4)&nbsp;Preparación de escritos dirigidos a la Administración
+                  Tributaria, recursos y reclamaciones.
+                </p>
                 <p>
                   <br />
                   5)&nbsp;Asistencia ante Inspecciones Tributarias.
                 </p>
                 <p>&nbsp;</p>
-                <p>6)&nbsp;Presentación de Libros Oficiales y Cuentas Anuales ante el Registro Mercantil.</p>
+                <p>
+                  6)&nbsp;Presentación de Libros Oficiales y Cuentas Anuales
+                  ante el Registro Mercantil.
+                </p>
                 <p>&nbsp;</p>
                 <p>
-                  7)&nbsp;Asesoramiento integral permanente tanto en lo relativo a lo fiscal, como a lo contable y legal y
-                  a la gestión del día a día de su negocio.
+                  7)&nbsp;Asesoramiento integral permanente tanto en lo relativo
+                  a lo fiscal, como a lo contable y legal y a la gestión del día
+                  a día de su negocio.
                 </p>
               </div>
             </div>
@@ -109,7 +160,11 @@ export default function Servicios() {
 
       <FormSection title="Contáctanos" />
 
-      <ShareSection path="/servicios" title="Servicios" className="bxs-share-light" />
+      <ShareSection
+        path="/servicios"
+        title="Servicios"
+        className="bxs-share-light"
+      />
     </>
   );
 }

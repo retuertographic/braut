@@ -1,12 +1,33 @@
 import type { Metadata } from "next";
+import {
+  JsonLd,
+  breadcrumbJsonLd,
+  pageMetadata,
+} from "@/components/sites/brautasesores/seo";
 import type { IconType } from "react-icons";
-import { FaFingerprint, FaHourglassStart, FaMedal, FaPenNib, FaPiggyBank, FaUser } from "react-icons/fa";
+import {
+  FaFingerprint,
+  FaHourglassStart,
+  FaMedal,
+  FaPenNib,
+  FaPiggyBank,
+  FaUser,
+} from "react-icons/fa";
 import { ASSET } from "@/components/sites/brautasesores/data";
 import { PageHero } from "@/components/sites/brautasesores/PageHero";
-import { FormSection, ServiceIntro, ServicesButton } from "@/components/sites/brautasesores/services/ServiceBlocks";
+import {
+  FormSection,
+  ServiceIntro,
+  ServicesButton,
+} from "@/components/sites/brautasesores/services/ServiceBlocks";
 import { ShareSection } from "@/components/sites/brautasesores/ShareSection";
 
-export const metadata: Metadata = { title: "Emprendedores" };
+export const metadata: Metadata = pageMetadata({
+  title: "Asesoría para emprendedores",
+  description:
+    "¿Vas a emprender? Alta de autónomo y constitución de sociedad gratuitas, firma digital, registro de marca, búsqueda de financiación y tres meses gratis para arrancar.",
+  path: "/servicios/emprendedores",
+});
 
 /* Three columns of two icon features each (stacked in this order on mobile). */
 const COLUMNS: { icon: IconType; title: string }[][] = [
@@ -27,11 +48,19 @@ const COLUMNS: { icon: IconType; title: string }[][] = [
 export default function Emprendedores() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Servicios", path: "/servicios" },
+          { name: "Emprendedores", path: "/servicios/emprendedores" },
+        ])}
+      />
       <PageHero />
-      <ServiceIntro image={`${ASSET}/admin2.jpg`} title="Emprendedores">
-        ¿Quieres crear una empresa? ¿Tienes dudas sobre tu negocio? ¿Necesitas asesoramiento para saber si te conviene
-        ser autónomo o montar una S.L.? Si trabajas con nosotros no tendrás que preocuparte por las situaciones que se
-        te puedan presentar en el día a día de tu negocio. Infórmate sin compromiso.
+      <ServiceIntro image={`${ASSET}/admin2.webp`} title="Emprendedores">
+        ¿Quieres crear una empresa? ¿Tienes dudas sobre tu negocio? ¿Necesitas
+        asesoramiento para saber si te conviene ser autónomo o montar una S.L.?
+        Si trabajas con nosotros no tendrás que preocuparte por las situaciones
+        que se te puedan presentar en el día a día de tu negocio. Infórmate sin
+        compromiso.
       </ServiceIntro>
       <section className="bxs-features">
         <div className="bx-container bxs-features-grid">
@@ -52,7 +81,11 @@ export default function Emprendedores() {
       <ServicesButton label="Servicios" variant="top" />
       <FormSection title="Pide presupuesto" />
       <ServicesButton label="Todos los servicios" variant="bottom" />
-      <ShareSection path="/servicios/emprendedores" title="Emprendedores" className="bxs-share-light" />
+      <ShareSection
+        path="/servicios/emprendedores"
+        title="Emprendedores"
+        className="bxs-share-light"
+      />
     </>
   );
 }

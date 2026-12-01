@@ -42,7 +42,7 @@ export function Header() {
             <Link href="/" aria-label="Braut Asesores">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={`${ASSET}/brautasesores-retuertographicdesign922971723-3.jpg`}
+                src={`${ASSET}/brautasesores-retuertographicdesign922971723-3.webp`}
                 alt="Braut Asesores"
                 width={378}
                 height={68}

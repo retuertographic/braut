@@ -10,7 +10,7 @@
   padding: 41px 0 0;
 }
 
-.bxs-heading h6 {
+.bxs-heading h1 {
   margin-bottom: 30px;
   color: #4b4b4b;
   font-family: var(--font-lato), sans-serif;
@@ -553,7 +553,7 @@ a.bxs-btn-red:focus-visible {
   .bxs-heading {
     padding: 40px 0 50px;
   }
-  .bxs-heading h6 {
+  .bxs-heading h1 {
     font-size: 35px;
     line-height: 45px;
   }

@@ -18,6 +18,7 @@ import "./braut-about.css";
 import { CookieConsent } from "@/components/sites/brautasesores/CookieConsent";
 import { Footer } from "@/components/sites/brautasesores/Footer";
 import { Header } from "@/components/sites/brautasesores/Header";
+import { SITE_URL } from "@/components/sites/brautasesores/data";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -73,12 +74,13 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(`${SITE_URL}/`),
   title: {
-    default: "Inicio",
-    template: "%s",
+    default: "BRAUT Asesores | Asesoría online para autónomos, pymes y emprendedores",
+    template: "%s | BRAUT Asesores",
   },
   description:
-    "BRAUT ASESORES es una asesoría para autónomos, pymes y emprendedores orientada a los nuevos tiempos, con sedes en Barcelona y Tenerife.",
+    "Asesoría fiscal, contable y legal online para autónomos, pymes y emprendedores en toda España. Sedes en Barcelona y Tenerife.",
   icons: { icon: `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/sites/brautasesores/recurso-1mdpi1.png` },
 };
 

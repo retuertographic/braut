@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
-import { ASSET } from "./data";
+import { responsiveBg } from "./data";
 
 type Slide = { image: string; content: ReactNode };
 
@@ -13,9 +13,9 @@ const TITLE = (
 );
 
 const SLIDES: Slide[] = [
-  { image: `${ASSET}/mesa_slider_3.jpg`, content: TITLE },
+  { image: "mesa_slider_3", content: TITLE },
   {
-    image: `${ASSET}/mesa_slider_1.jpg`,
+    image: "mesa_slider_1",
     content: (
       <h5 className="bx-slide-info">
         Infórmate sin compromiso
@@ -26,7 +26,7 @@ const SLIDES: Slide[] = [
       </h5>
     ),
   },
-  { image: `${ASSET}/mesa_slider_2.jpg`, content: TITLE },
+  { image: "mesa_slider_2", content: TITLE },
 ];
 
 const INTERVAL = 5000;
@@ -56,7 +56,7 @@ export function HeroSlider3D() {
                   Contacta
                 </Link>
               </div>
-              <div className="bx-slide-bg" style={{ backgroundImage: `url(${slide.image})` }} />
+              <div className="bx-slide-bg bx-rbg" style={responsiveBg(slide.image)} />
               {i === active && (
                 <ul className="bx-slider-dots">
                   {SLIDES.map((_, d) => (

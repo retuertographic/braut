@@ -27,7 +27,7 @@ export function OsmMap({ className = "bx-map", zoom = 16 }: Props) {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
       }).addTo(map);
       const icon = L.icon({
-        iconUrl: `${ASSET}/sin-titulo-11-1-1.png`,
+        iconUrl: `${ASSET}/sin-titulo-11-1-1.webp`,
         iconSize: [50, 50],
         iconAnchor: [30, 65],
         popupAnchor: [-5, -60],

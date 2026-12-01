@@ -88,7 +88,7 @@ export function Footer() {
       <div className="bx-footer">
         <div className="bx-container bx-footer-row">
           <span className="bx-footer-copy">
-            © 2020 Braut Asesores. Todos los derechos reservados.{" "}
+            © {new Date().getFullYear()} Braut Asesores. Todos los derechos reservados.{" "}
             <a href="https://retuertographicdesign.com/" target="_blank" rel="noopener noreferrer">
               Desarrollado por Retuerto Graphic Design. Ricardo Retuerto Barrera |{" "}
               <span className="bx-nowrap">Spain-Germany</span> | <span className="bx-nowrap">0034 922 971 723</span> ·{" "}

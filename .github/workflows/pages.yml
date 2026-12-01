@@ -44,6 +44,8 @@ jobs:
           STATIC_EXPORT: "1"
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          # Google Tag Manager container (repo variable GTM_ID); loaded only after cookie consent
+          NEXT_PUBLIC_GTM_ID: ${{ vars.GTM_ID }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

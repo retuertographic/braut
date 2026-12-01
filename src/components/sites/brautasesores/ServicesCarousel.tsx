@@ -5,9 +5,9 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { ASSET } from "./data";
 
 const ITEMS = [
-  { label: "Autónomos", href: "/servicios/autonomos", image: `${ASSET}/a.jpg` },
-  { label: "Pymes", href: "/servicios/pymes", image: `${ASSET}/aeras-footer1.jpg` },
-  { label: "Emprendedores", href: "/servicios/emprendedores", image: `${ASSET}/aeras-footer2.jpg` },
+  { label: "Autónomos", href: "/servicios/autonomos", image: `${ASSET}/a.webp` },
+  { label: "Pymes", href: "/servicios/pymes", image: `${ASSET}/aeras-footer1.webp` },
+  { label: "Emprendedores", href: "/servicios/emprendedores", image: `${ASSET}/aeras-footer2.webp` },
 ];
 
 const MARGIN = 20;
@@ -87,7 +87,7 @@ export function ServicesCarousel() {
             >
               <Link href={item.href} tabIndex={i === pos ? 0 : -1}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={item.image} alt={item.label} width={1463} height={847} />
+                <img loading="lazy" decoding="async" src={item.image} alt={item.label} width={1463} height={847} />
                 <div className="bx-carousel-caption">{item.label}</div>
               </Link>
             </div>

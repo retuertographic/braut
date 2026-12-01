@@ -1,4 +1,9 @@
 import type { Metadata } from "next";
+import {
+  JsonLd,
+  breadcrumbJsonLd,
+  pageMetadata,
+} from "@/components/sites/brautasesores/seo";
 import type { ReactNode } from "react";
 import {
   FaEnvelope,
@@ -15,16 +20,39 @@ import { CONTACT } from "@/components/sites/brautasesores/data";
 import { OsmMap } from "@/components/sites/brautasesores/OsmMap";
 import { ShareSection } from "@/components/sites/brautasesores/ShareSection";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contacto",
+  description:
+    "Contacta con BRAUT Asesores: C/ Calderón de la Barca 2, Santa Cruz de Tenerife. WhatsApp 626 744 820, info@brautasesores.com. Lunes a viernes de 9:30 a 15:00.",
+  path: "/contacto",
+});
+
+type InfoItem = {
+  icon: ReactNode;
+  title: string;
+  href?: string;
+  external?: boolean;
+  text?: ReactNode;
 };
 
-type InfoItem = { icon: ReactNode; title: string; href?: string; external?: boolean; text?: ReactNode };
-
 const INFO: InfoItem[] = [
-  { icon: <FaHome />, title: CONTACT.address, href: CONTACT.addressUrl, external: true },
-  { icon: <FaWhatsapp />, title: "0034 626 744 820 (WhatsApp)", href: CONTACT.whatsappUrl, external: true },
-  { icon: <FaEnvelope />, title: CONTACT.email, href: `mailto:${CONTACT.email}` },
+  {
+    icon: <FaHome />,
+    title: CONTACT.address,
+    href: CONTACT.addressUrl,
+    external: true,
+  },
+  {
+    icon: <FaWhatsapp />,
+    title: "0034 626 744 820 (WhatsApp)",
+    href: CONTACT.whatsappUrl,
+    external: true,
+  },
+  {
+    icon: <FaEnvelope />,
+    title: CONTACT.email,
+    href: `mailto:${CONTACT.email}`,
+  },
   {
     icon: <FaRegClock />,
     title: "Horario",
@@ -36,10 +64,30 @@ const INFO: InfoItem[] = [
       </>
     ),
   },
-  { icon: <FaStreetView />, title: "Street view", href: CONTACT.streetViewUrl, external: true },
-  { icon: <FaLinkedinIn />, title: "Linkedin", href: CONTACT.linkedin, external: true },
-  { icon: <FaTwitter />, title: "Twitter", href: CONTACT.twitter, external: true },
-  { icon: <FaFacebookF />, title: "Facebook", href: CONTACT.facebook, external: true },
+  {
+    icon: <FaStreetView />,
+    title: "Street view",
+    href: CONTACT.streetViewUrl,
+    external: true,
+  },
+  {
+    icon: <FaLinkedinIn />,
+    title: "Linkedin",
+    href: CONTACT.linkedin,
+    external: true,
+  },
+  {
+    icon: <FaTwitter />,
+    title: "Twitter",
+    href: CONTACT.twitter,
+    external: true,
+  },
+  {
+    icon: <FaFacebookF />,
+    title: "Facebook",
+    href: CONTACT.facebook,
+    external: true,
+  },
 ];
 
 function InfoListItem({ item }: { item: InfoItem }) {
@@ -60,7 +108,9 @@ function InfoListItem({ item }: { item: InfoItem }) {
       <a
         href={item.href}
         title={item.title}
-        {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        {...(item.external
+          ? { target: "_blank", rel: "noopener noreferrer" }
+          : {})}
       >
         {inner}
       </a>
@@ -71,6 +121,9 @@ function InfoListItem({ item }: { item: InfoItem }) {
 export default function ContactoPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([{ name: "Contacto", path: "/contacto" }])}
+      />
       <section className="bxa-maphero">
         <OsmMap className="bxa-maphero-map" />
         <div className="bxa-maphero-shape" aria-hidden="true">
@@ -83,7 +136,7 @@ export default function ContactoPage() {
       <section className="bxa-contactpage">
         <div className="bx-container bxa-contactpage-row">
           <div className="bxa-contactpage-form">
-            <h2 className="bxa-contact-title">Contáctanos</h2>
+            <h1 className="bxa-contact-title">Contáctanos</h1>
             <ContactForm className="bx-form-box bxa-form-dark" />
           </div>
           <div className="bxa-contactpage-info">

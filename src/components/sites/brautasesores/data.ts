@@ -1,6 +1,17 @@
+import type React from "react";
+
 /* Prefixed with the deploy base path (e.g. "/braut" on GitHub Pages). */
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 export const ASSET = `${BASE_PATH}/sites/brautasesores`;
+
+/* Inline CSS vars for a background with a lighter 960px variant on mobile (see .bx-rbg). */
+export function responsiveBg(name: string, hasMobile = true): React.CSSProperties {
+  const full = `url(${ASSET}/${name}.webp)`;
+  return {
+    ["--bg" as string]: full,
+    ["--bg-m" as string]: hasMobile ? `url(${ASSET}/${name}-960.webp)` : full,
+  } as React.CSSProperties;
+}
 
 export type NavItem = {
   label: string;

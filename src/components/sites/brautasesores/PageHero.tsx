@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ASSET } from "./data";
+import { ASSET, responsiveBg } from "./data";
 
 const WORDS = ["Autónomos", "Pymes", "Emprendedores"];
 const TYPE_MS = 150;
@@ -43,7 +43,7 @@ function useTypedWord() {
 export function PageHero() {
   const { text, selected, word } = useTypedWord();
   return (
-    <section className="bx-pagehero" style={{ backgroundImage: `url(${ASSET}/sin-titulo-2.jpg)` }}>
+    <section className="bx-pagehero bx-rbg" style={responsiveBg("sin-titulo-2")}>
       <div className="bx-pagehero-overlay" />
       <div className="bx-pagehero-shape" aria-hidden="true">
         <svg viewBox="0 0 1000 99" preserveAspectRatio="none">
@@ -54,7 +54,7 @@ export function PageHero() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           className="bx-pagehero-logo"
-          src={`${ASSET}/sin-titulo-4-1-1.png`}
+          src={`${ASSET}/sin-titulo-4-1-1.webp`}
           alt="Braut Asesores"
           width={644}
           height={214}

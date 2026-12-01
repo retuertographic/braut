@@ -12,7 +12,8 @@
   --bx-navy-btn: #07012e;
   --bx-dark: #141414;
   --bx-gray-bg: #e5e5e5;
-  --bx-muted: rgba(136, 136, 136, 0.7);
+  /* lightened from rgba(136,136,136,.7) to reach WCAG AA contrast on #141414 */
+  --bx-muted: #9a9a9a;
   --bx-header-h: 100px;
 }
 
@@ -116,10 +117,6 @@
   padding: 0 15px;
   background: #fff;
   box-shadow: rgba(0, 0, 0, 0.05) 0 2px 5px 0;
-}
-
-.bx-header.has-cookie-banner {
-  top: var(--bx-cookie-h, 0px);
 }
 
 .bx-header-row {
@@ -415,8 +412,11 @@
    Cookie banner
    -------------------------------------------------------------------------- */
 .bx-cookie-banner {
-  position: relative;
-  z-index: 10002;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100000;
   display: flex;
   align-items: center;
   gap: 24px;
@@ -425,7 +425,13 @@
   color: #fff;
   font-family: Helvetica, Calibri, Arial, sans-serif;
   font-size: 16px;
-  line-height: 16px;
+  line-height: 20px;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.bx-cookie-banner p {
+  flex: 1 1 auto;
+  margin: 0;
 }
 
 .bx-cookie-banner a {
@@ -433,16 +439,26 @@
   text-decoration: underline;
 }
 
-.bx-cookie-banner button {
+.bx-cookie-actions {
+  display: flex;
   flex: 0 0 auto;
+  gap: 10px;
+}
+
+.bx-cookie-banner button {
   padding: 8px 14px;
-  border: 0;
+  border: 2px solid #fff;
   background: #fff;
   color: #000;
   font-family: Helvetica, Calibri, Arial, sans-serif;
   font-size: 14.4px;
   font-weight: 700;
   cursor: pointer;
+}
+
+.bx-cookie-banner button.is-secondary {
+  background: transparent;
+  color: #fff;
 }
 
 .bx-cookie-revoke {
@@ -465,8 +481,13 @@
   .bx-cookie-banner {
     flex-direction: column;
     align-items: stretch;
-    padding: 16px;
-    line-height: 20px;
+    gap: 12px;
+    padding: 14px 16px;
+    font-size: 14px;
+    line-height: 19px;
+  }
+  .bx-cookie-actions button {
+    flex: 1 1 0;
   }
 }
 
@@ -682,7 +703,7 @@
   padding: 0 15px;
 }
 
-.bx-intro h3 {
+.bx-intro h1 {
   margin-bottom: 35px !important;
   color: #222;
   font-family: var(--font-open-sans), sans-serif;
@@ -708,7 +729,7 @@
   .bx-intro {
     padding: 40px 0 20px;
   }
-  .bx-intro h3 {
+  .bx-intro h1 {
     margin-bottom: 30px !important;
     font-size: 30px;
     line-height: 40px;
@@ -1400,14 +1421,14 @@ textarea.bx-input {
 .bx-iconlist-title {
   display: block;
   margin: 3px 0 10px;
-  color: #444;
+  color: #b3b3b3;
   font-size: 16px;
   font-weight: 700;
   line-height: 19px;
 }
 
 a.bx-iconlist-item:hover .bx-iconlist-title {
-  color: #777;
+  color: #fff;
 }
 
 .bx-bottom-menu {
@@ -1605,4 +1626,33 @@ a.bx-iconlist-item:hover .bx-iconlist-title {
 
 .bx-nowrap {
   white-space: nowrap;
+}
+
+/* Responsive backgrounds: lighter 960px image on phones */
+.bx-rbg {
+  background-image: var(--bg);
+}
+
+@media (max-width: 767px) {
+  .bx-rbg {
+    background-image: var(--bg-m, var(--bg));
+  }
+}
+
+/* Reserve the typed heading's tallest layout to avoid layout shift (CLS) */
+@media (min-width: 768px) and (max-width: 991px) {
+  .bx-pagehero-title {
+    min-height: 120px;
+    align-content: center;
+  }
+}
+
+@media (max-width: 767px) {
+  .bx-pagehero-title {
+    min-height: 300px;
+    align-content: center;
+  }
+  .bx-pagehero-word {
+    overflow-wrap: anywhere;
+  }
 }
