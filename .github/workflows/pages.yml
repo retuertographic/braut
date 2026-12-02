@@ -35,6 +35,12 @@ jobs:
         with:
           enablement: true
 
+      - name: Resolve public URL (always https)
+        id: site
+        env:
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: echo "url=${BASE_URL/#http:\/\//https://}" >> "$GITHUB_OUTPUT"
+
       - name: Install dependencies
         run: npm ci
 
@@ -43,7 +49,7 @@ jobs:
         env:
           STATIC_EXPORT: "1"
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          NEXT_PUBLIC_SITE_URL: ${{ steps.site.outputs.url }}
           # Google Tag Manager container (repo variable GTM_ID); loaded only after cookie consent
           NEXT_PUBLIC_GTM_ID: ${{ vars.GTM_ID }}
 
