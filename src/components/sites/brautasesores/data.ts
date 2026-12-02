@@ -97,5 +97,5 @@ export const LEGAL_LINKS = [
 
 export const PRIVACY_URL = "/politica-de-privacidad";
 export const COOKIES_URL = "/cookies";
-/* Public URL used in the share links; set NEXT_PUBLIC_SITE_URL at build time (falls back to the live domain). */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.brautasesores.com").replace(/\/$/, "");
+/* Public site URL (canonical, sitemap, llms.txt, share links). The Pages workflow sets NEXT_PUBLIC_SITE_URL; the fallback is the production domain. */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://braut.retuertographicdesign.com").replace(/\/$/, "");
