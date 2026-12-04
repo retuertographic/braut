@@ -30,7 +30,7 @@ ${KEY_FACTS}
 - [Servicios](${pageUrl("/servicios")}): catálogo completo — política fiscal y calendario de impuestos; altas de actividad, censales, IAE y operador intracomunitario; declaraciones de Sociedades, Renta y Patrimonio, IVA/IGIC, retenciones de IRPF, Intrastat y pagos fraccionados; escritos, recursos y reclamaciones ante la Administración Tributaria; asistencia en inspecciones; Libros Oficiales y Cuentas Anuales en el Registro Mercantil; asesoramiento fiscal, contable y legal permanente. Incluye preguntas frecuentes.
 - [Autónomos](${pageUrl("/servicios/autonomos")}): plan a medida para profesionales autónomos, con servicio integral y personalizado.
 - [Pymes](${pageUrl("/servicios/pymes")}): paquetes y plan a medida adaptados a cada empresa.
-- [Emprendedores](${pageUrl("/servicios/emprendedores")}): ayuda para crear empresa o elegir entre autónomo y S.L.; alta censal gratuita en la AEAT y la ATC y solicitud de firma digital.
+- [Emprendedores](${pageUrl("/servicios/emprendedores")}): ayuda para crear empresa o elegir entre autónomo y S.L.; primera reunión gratuita, alta censal gratuita en la AEAT y la ATC, solicitud de firma digital sin honorarios (en empresas, la tasa oficial de 24 € la paga el cliente) y constitución de sociedades coordinada con la notaría (servicio no gratuito).
 
 ## Empresa y contacto
 
@@ -121,8 +121,10 @@ En BRAUT ASESORES sabemos que cada empresa es diferente. Elige el paquete que me
 
 ¿Quieres crear una empresa? ¿Tienes dudas sobre tu negocio? ¿Necesitas asesoramiento para saber si te conviene ser autónomo o montar una S.L.? Si trabajas con nosotros no tendrás que preocuparte por las situaciones que se te puedan presentar en el día a día de tu negocio. Infórmate sin compromiso.
 
+- Primera reunión gratuita.
 - Alta censal gratuita en la AEAT (Agencia Tributaria) y la ATC (Agencia Tributaria Canaria).
-- Solicitud de firma digital.
+- Solicitud de firma digital gratuita: BRAUT ASESORES no cobra honorarios; en el caso de empresas, la tasa oficial de 24 € la abona el cliente.
+- Constitución de sociedades: coordinamos con la notaría y tramitamos todo el proceso. Es un servicio de pago (no gratuito).
 
 ## Preguntas frecuentes
 

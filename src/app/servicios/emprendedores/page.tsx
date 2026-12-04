@@ -5,7 +5,7 @@ import {
   pageMetadata,
 } from "@/components/sites/brautasesores/seo";
 import type { IconType } from "react-icons";
-import { FaFingerprint, FaUser } from "react-icons/fa";
+import { FaFingerprint, FaHandshake, FaPenNib, FaUser } from "react-icons/fa";
 import { ASSET } from "@/components/sites/brautasesores/data";
 import { PageHero } from "@/components/sites/brautasesores/PageHero";
 import {
@@ -18,18 +18,38 @@ import { ShareSection } from "@/components/sites/brautasesores/ShareSection";
 export const metadata: Metadata = pageMetadata({
   title: "Asesoría para emprendedores",
   description:
-    "¿Vas a emprender? Te asesoramos para elegir entre autónomo o S.L., tramitamos gratis tu alta censal en la AEAT y la ATC y solicitamos tu firma digital. Infórmate sin compromiso.",
+    "¿Vas a emprender? Primera reunión gratuita, alta censal gratuita en la AEAT y la ATC, firma digital sin honorarios y constitución de sociedades coordinada con la notaría.",
   path: "/servicios/emprendedores",
 });
 
 /*
- * Services for entrepreneurs, one per column. Per the client (Dec 2026) the only free service is
- * the census registration with the AEAT and the ATC; company formation, trademark registration,
- * financing and "three free months" were removed because BRAUT does not offer them.
+ * Services for entrepreneurs, as confirmed by the client (Dec 2026):
+ * - free: first meeting, census registration (AEAT + ATC) and the digital-signature application
+ *   (no fee from BRAUT; companies pay the official 24 € charge themselves);
+ * - company formation is offered (coordinated with the notary) but is not free.
+ * Trademark registration, financing and "three free months" are not offered.
  */
-const COLUMNS: { icon: IconType; title: string }[][] = [
-  [{ icon: FaUser, title: "ALTA CENSAL GRATUITA EN AEAT\u00a0Y\u00a0ATC" }],
-  [{ icon: FaFingerprint, title: "SOLICITUD DE FIRMA DIGITAL" }],
+const FEATURES: { icon: IconType; title: string; note: string }[] = [
+  {
+    icon: FaHandshake,
+    title: "PRIMERA REUNIÓN GRATUITA",
+    note: "Analizamos tu proyecto sin compromiso.",
+  },
+  {
+    icon: FaUser,
+    title: "ALTA CENSAL GRATUITA EN AEAT\u00a0Y\u00a0ATC",
+    note: "Agencia Tributaria y Agencia Tributaria Canaria.",
+  },
+  {
+    icon: FaFingerprint,
+    title: "SOLICITUD DE FIRMA DIGITAL GRATUITA",
+    note: "Sin honorarios. En empresas, la tasa oficial de 24\u00a0€ la abona el cliente.",
+  },
+  {
+    icon: FaPenNib,
+    title: "CONSTITUCIÓN DE SOCIEDADES",
+    note: "Coordinamos con la notaría y tramitamos todo el proceso.",
+  },
 ];
 
 export default function Emprendedores() {
@@ -51,16 +71,15 @@ export default function Emprendedores() {
       </ServiceIntro>
       <section className="bxs-features">
         <div className="bx-container bxs-features-grid bxs-features-grid--2">
-          {COLUMNS.map((col, i) => (
-            <div className="bxs-features-col" key={i}>
-              {col.map(({ icon: Icon, title }) => (
-                <div className="bxs-feature" key={title}>
-                  <span className="bxs-feature-icon" aria-label={title}>
-                    <Icon aria-hidden="true" />
-                  </span>
-                  <h3>{title}</h3>
-                </div>
-              ))}
+          {FEATURES.map(({ icon: Icon, title, note }) => (
+            <div className="bxs-features-col" key={title}>
+              <div className="bxs-feature">
+                <span className="bxs-feature-icon" aria-hidden="true">
+                  <Icon />
+                </span>
+                <h3>{title}</h3>
+                <p className="bxs-feature-note">{note}</p>
+              </div>
             </div>
           ))}
         </div>
