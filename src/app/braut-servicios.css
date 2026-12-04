@@ -400,6 +400,12 @@ a.bxs-plan-btn:focus-visible {
   padding: 0 40px;
 }
 
+/* Two-item variant (Emprendedores), centred */
+.bxs-features-grid--2 {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 780px;
+}
+
 .bxs-feature {
   margin-bottom: 30px;
   color: #878787;

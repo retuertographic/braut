@@ -30,7 +30,7 @@ ${KEY_FACTS}
 - [Servicios](${pageUrl("/servicios")}): catálogo completo — política fiscal y calendario de impuestos; altas de actividad, censales, IAE y operador intracomunitario; declaraciones de Sociedades, Renta y Patrimonio, IVA/IGIC, retenciones de IRPF, Intrastat y pagos fraccionados; escritos, recursos y reclamaciones ante la Administración Tributaria; asistencia en inspecciones; Libros Oficiales y Cuentas Anuales en el Registro Mercantil; asesoramiento fiscal, contable y legal permanente. Incluye preguntas frecuentes.
 - [Autónomos](${pageUrl("/servicios/autonomos")}): plan a medida para profesionales autónomos, con servicio integral y personalizado.
 - [Pymes](${pageUrl("/servicios/pymes")}): paquetes y plan a medida adaptados a cada empresa.
-- [Emprendedores](${pageUrl("/servicios/emprendedores")}): ayuda para crear empresa o elegir entre autónomo y S.L.; alta de autónomo gratis, constitución de sociedad gratuita, firma digital, registro de marca, búsqueda de financiación y tres meses gratis para arrancar.
+- [Emprendedores](${pageUrl("/servicios/emprendedores")}): ayuda para crear empresa o elegir entre autónomo y S.L.; alta censal gratuita en la AEAT y la ATC y solicitud de firma digital.
 
 ## Empresa y contacto
 
@@ -121,12 +121,8 @@ En BRAUT ASESORES sabemos que cada empresa es diferente. Elige el paquete que me
 
 ¿Quieres crear una empresa? ¿Tienes dudas sobre tu negocio? ¿Necesitas asesoramiento para saber si te conviene ser autónomo o montar una S.L.? Si trabajas con nosotros no tendrás que preocuparte por las situaciones que se te puedan presentar en el día a día de tu negocio. Infórmate sin compromiso.
 
-- Alta de autónomo gratis.
-- Constitución de sociedad gratuita.
-- Te buscamos financiación.
+- Alta censal gratuita en la AEAT (Agencia Tributaria) y la ATC (Agencia Tributaria Canaria).
 - Solicitud de firma digital.
-- Registro de marca.
-- Tres meses gratis para que arranques.
 
 ## Preguntas frecuentes
 

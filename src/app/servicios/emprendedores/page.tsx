@@ -5,14 +5,7 @@ import {
   pageMetadata,
 } from "@/components/sites/brautasesores/seo";
 import type { IconType } from "react-icons";
-import {
-  FaFingerprint,
-  FaHourglassStart,
-  FaMedal,
-  FaPenNib,
-  FaPiggyBank,
-  FaUser,
-} from "react-icons/fa";
+import { FaFingerprint, FaUser } from "react-icons/fa";
 import { ASSET } from "@/components/sites/brautasesores/data";
 import { PageHero } from "@/components/sites/brautasesores/PageHero";
 import {
@@ -25,24 +18,18 @@ import { ShareSection } from "@/components/sites/brautasesores/ShareSection";
 export const metadata: Metadata = pageMetadata({
   title: "Asesoría para emprendedores",
   description:
-    "¿Vas a emprender? Alta de autónomo y constitución de sociedad gratuitas, firma digital, registro de marca, búsqueda de financiación y tres meses gratis para arrancar.",
+    "¿Vas a emprender? Te asesoramos para elegir entre autónomo o S.L., tramitamos gratis tu alta censal en la AEAT y la ATC y solicitamos tu firma digital. Infórmate sin compromiso.",
   path: "/servicios/emprendedores",
 });
 
-/* Three columns of two icon features each (stacked in this order on mobile). */
+/*
+ * Services for entrepreneurs, one per column. Per the client (Dec 2026) the only free service is
+ * the census registration with the AEAT and the ATC; company formation, trademark registration,
+ * financing and "three free months" were removed because BRAUT does not offer them.
+ */
 const COLUMNS: { icon: IconType; title: string }[][] = [
-  [
-    { icon: FaUser, title: "ALTA DE AUTÓNOMO GRATIS" },
-    { icon: FaFingerprint, title: "SOLICITUD DE FIRMA DIGITAL" },
-  ],
-  [
-    { icon: FaPenNib, title: "CONSTITUCIÓN DE SOCIEDAD GRATUITA" },
-    { icon: FaMedal, title: "REGISTRO DE MARCA" },
-  ],
-  [
-    { icon: FaPiggyBank, title: "TE BUSCAMOS FINANCIACIÓN" },
-    { icon: FaHourglassStart, title: "TRES MESES GRATIS PARA QUE ARRANQUES" },
-  ],
+  [{ icon: FaUser, title: "ALTA CENSAL GRATUITA EN AEAT\u00a0Y\u00a0ATC" }],
+  [{ icon: FaFingerprint, title: "SOLICITUD DE FIRMA DIGITAL" }],
 ];
 
 export default function Emprendedores() {
@@ -63,7 +50,7 @@ export default function Emprendedores() {
         compromiso.
       </ServiceIntro>
       <section className="bxs-features">
-        <div className="bx-container bxs-features-grid">
+        <div className="bx-container bxs-features-grid bxs-features-grid--2">
           {COLUMNS.map((col, i) => (
             <div className="bxs-features-col" key={i}>
               {col.map(({ icon: Icon, title }) => (
