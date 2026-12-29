@@ -1,54 +1,66 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
-import { FaComments } from "react-icons/fa";
+import { useId, useState, type FormEvent } from "react";
+import { FaWhatsapp } from "react-icons/fa";
 import { CONTACT, PRIVACY_URL } from "./data";
 
 type Props = { className?: string };
 
-type Errors = Partial<Record<"email" | "mensaje" | "captcha" | "policy", string>>;
+type Errors = Partial<Record<"email" | "mensaje" | "policy", string>>;
 
 const REQUIRED = "Por favor, completa los campos requeridos";
 
-/*
- * The source form posts to a Joomla (SP Page Builder) AJAX endpoint. This clone has no mail
- * backend, so after validating it opens the visitor's mail client addressed to the office.
- */
+/** wa.me link to the office with the request already written; empty fields are left out. */
+function whatsappHref(fields: [label: string, value: string][]) {
+  const text = ["*Solicitud de contacto*", ...fields.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`)].join("\n");
+  return `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`;
+}
+
+/* Contact form: after validating, it opens WhatsApp with the message ready for the visitor to send. */
 export function ContactForm({ className = "bx-form-box" }: Props) {
+  const id = useId();
   const [errors, setErrors] = useState<Errors>({});
-  const [status, setStatus] = useState<string | null>(null);
+  const [sentHref, setSentHref] = useState<string | null>(null);
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     const get = (k: string) => String(data.get(k) ?? "").trim();
     const next: Errors = {};
-    if (!get("email") || !/^\S+@\S+\.\S+$/.test(get("email"))) next.email = REQUIRED;
+    if (!/^\S+@\S+\.\S+$/.test(get("email"))) next.email = REQUIRED;
     if (!get("mensaje")) next.mensaje = REQUIRED;
-    if (get("captcha") !== "a") next.captcha = "Respuesta incorrecta";
     if (!data.get("policy")) next.policy = "Debes aceptar la política de privacidad";
     setErrors(next);
     if (Object.keys(next).length) {
-      setStatus(null);
+      setSentHref(null);
       return;
     }
-    const body = [
-      "Formulario de la página de contacto",
-      `De: ${get("nombre")} ${get("apellidos")}`,
-      `Email: ${get("email")}`,
-      `Asunto: ${get("asunto")}`,
-      `Mensaje: ${get("mensaje")}`,
-    ].join("\n");
-    const subject = get("asunto") || "Formulario de contacto";
-    window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setStatus("Gracias. Se ha abierto tu cliente de correo para enviar el mensaje.");
-    e.currentTarget.reset();
+    const href = whatsappHref([
+      ["Nombre", `${get("nombre")} ${get("apellidos")}`.trim()],
+      ["Email", get("email")],
+      ["Asunto", get("asunto")],
+      ["Mensaje", get("mensaje")],
+    ]);
+    window.open(href, "_blank", "noopener,noreferrer");
+    setSentHref(href);
   }
+
+  const errorProps = (k: keyof Errors) => ({
+    "aria-invalid": Boolean(errors[k]),
+    "aria-describedby": errors[k] ? `${id}-${k}` : undefined,
+  });
+  const error = (k: keyof Errors) =>
+    errors[k] && (
+      <span className="bx-form-error" id={`${id}-${k}`}>
+        {errors[k]}
+      </span>
+    );
 
   return (
     <div className={className}>
-      <form className="bx-form" onSubmit={onSubmit} noValidate>
+      {/* Editing after sending hides the link, which would open the previous message. */}
+      <form className="bx-form" onSubmit={onSubmit} onChange={() => setSentHref(null)} noValidate>
         <div className="bx-form-field">
           <input className="bx-input" type="text" name="nombre" placeholder="Nombre" aria-label="Nombre" />
         </div>
@@ -56,45 +68,51 @@ export function ContactForm({ className = "bx-form-box" }: Props) {
           <input className="bx-input" type="text" name="apellidos" placeholder="Apellidos" aria-label="Apellidos" />
         </div>
         <div className="bx-form-field">
-          <input className="bx-input" type="email" name="email" placeholder="Email*" aria-label="Email" required />
-          {errors.email && <span className="bx-form-error">{errors.email}</span>}
+          <input
+            className="bx-input"
+            type="email"
+            name="email"
+            placeholder="Email*"
+            aria-label="Email"
+            required
+            {...errorProps("email")}
+          />
+          {error("email")}
         </div>
         <div className="bx-form-field">
           <input className="bx-input" type="text" name="asunto" placeholder="Asunto" aria-label="Asunto" />
         </div>
         <div className="bx-form-field is-full">
-          <textarea className="bx-input" name="mensaje" placeholder="Mensaje*" aria-label="Mensaje" required />
-          {errors.mensaje && <span className="bx-form-error">{errors.mensaje}</span>}
-        </div>
-        <div className="bx-form-field is-full">
-          <label className="bx-form-label">
-            ¿Primera letra del abecedario en minúscula?
-            <input
-              className="bx-input"
-              type="text"
-              name="captcha"
-              placeholder="¿Primera letra del abecedario en minúscula?"
-              style={{ marginTop: 8 }}
-            />
-          </label>
-          {errors.captcha && <span className="bx-form-error">{errors.captcha}</span>}
+          <textarea
+            className="bx-input"
+            name="mensaje"
+            placeholder="Mensaje*"
+            aria-label="Mensaje"
+            required
+            {...errorProps("mensaje")}
+          />
+          {error("mensaje")}
         </div>
         <label className="bx-form-check">
-          <input type="checkbox" name="policy" />
+          <input type="checkbox" name="policy" required {...errorProps("policy")} />
           <span className="bx-form-check-box" aria-hidden="true" />
           <span>
             He leído y acepto la <Link href={PRIVACY_URL}>Política de privacidad</Link>
-            {errors.policy && <span className="bx-form-error">{errors.policy}</span>}
+            {error("policy")}
           </span>
         </label>
         <div className="bx-form-submit">
           <button type="submit" className="bx-btn-send">
-            <FaComments aria-hidden="true" /> Enviar
+            <FaWhatsapp aria-hidden="true" /> Enviar por WhatsApp
           </button>
         </div>
-        {status && (
+        {sentHref && (
           <p className="bx-form-status" role="status">
-            {status}
+            Se ha abierto WhatsApp con tu mensaje. Pulsa enviar en WhatsApp para completarlo. Si no se ha abierto,{" "}
+            <a href={sentHref} target="_blank" rel="noopener noreferrer">
+              ábrelo aquí
+            </a>
+            .
           </p>
         )}
       </form>

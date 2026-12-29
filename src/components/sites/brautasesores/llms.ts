@@ -1,5 +1,5 @@
 import { CONTACT } from "./data";
-import { AVISO_LEGAL_HTML, COOKIES_HTML, PRIVACIDAD_HTML } from "./legal/content";
+import { AVISO_LEGAL_HTML, COOKIES_HTML, COOKIES_USED_HTML, PRIVACIDAD_HTML } from "./legal/content";
 import { pageUrl } from "./seo";
 import { FAQ } from "./services/faq";
 
@@ -137,7 +137,7 @@ ${faq}
 - Email: ${CONTACT.email}.
 - Horario: lunes a viernes, de 9:30 a 15:00.
 - LinkedIn: ${CONTACT.linkedin}
-- Twitter: ${CONTACT.twitter}
+- X (Twitter): ${CONTACT.x}
 - Facebook: ${CONTACT.facebook}
 
 ## Aviso legal
@@ -151,5 +151,7 @@ ${htmlToText(PRIVACIDAD_HTML)}
 ## Política de cookies
 
 ${htmlToText(COOKIES_HTML)}
+
+${htmlToText(COOKIES_USED_HTML)}
 `;
 }

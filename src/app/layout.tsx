@@ -18,6 +18,8 @@ import "./braut-about.css";
 import { CookieConsent } from "@/components/sites/brautasesores/CookieConsent";
 import { Footer } from "@/components/sites/brautasesores/Footer";
 import { Header } from "@/components/sites/brautasesores/Header";
+import { GTM_HEAD_SCRIPT } from "@/components/sites/brautasesores/consent/gtm";
+import { CONSENT_HEAD_SCRIPT } from "@/components/sites/brautasesores/consent/store";
 import { SITE_URL } from "@/components/sites/brautasesores/data";
 
 const montserrat = Montserrat({
@@ -116,7 +118,12 @@ export default function RootLayout({
   ].join(" ");
 
   return (
-    <html lang="es-ES" className={fontVars}>
+    /* suppressHydrationWarning: the consent script sets data-consent on <html> before hydration. */
+    <html lang="es-ES" className={fontVars} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: CONSENT_HEAD_SCRIPT }} />
+        {GTM_HEAD_SCRIPT && <script dangerouslySetInnerHTML={{ __html: GTM_HEAD_SCRIPT }} />}
+      </head>
       <body className="braut-body">
         <CookieConsent />
         <Header />

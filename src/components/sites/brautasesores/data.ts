@@ -44,13 +44,15 @@ export const NAV: NavItem[] = [
 
 export const CONTACT = {
   phoneDisplay: "626 744 820",
+  /** International format without "+", for wa.me links. */
+  whatsapp: "34626744820",
   whatsappUrl: "https://api.whatsapp.com/send?phone=34626744820",
   email: "info@brautasesores.com",
   address: "C/Calderón de la Barca, nº2., 38005 Santa Cruz de Tenerife",
   addressUrl: "https://goo.gl/maps/s3yroRXhywbZf4c39",
   streetViewUrl: "https://goo.gl/maps/VPXwT9XntWys2QLc7",
   linkedin: "https://www.linkedin.com/company/braut-asesores/",
-  twitter: "https://twitter.com/BRAUTasesores",
+  x: "https://x.com/BRAUTasesores",
   facebook: "https://www.facebook.com/pg/brautasesores/about/?ref=page_internal",
   lat: 28.4605543,
   lng: -16.2572958,
@@ -97,5 +99,6 @@ export const LEGAL_LINKS = [
 
 export const PRIVACY_URL = "/politica-de-privacidad";
 export const COOKIES_URL = "/cookies";
+export const LEGAL_NOTICE_URL = "/aviso-legal";
 /* Public site URL (canonical, sitemap, llms.txt, share links). The Pages workflow sets NEXT_PUBLIC_SITE_URL; the fallback is the production domain. */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://braut.retuertographicdesign.com").replace(/\/$/, "");

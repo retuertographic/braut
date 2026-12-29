@@ -7,9 +7,10 @@ import {
   FaLinkedinIn,
   FaRegClock,
   FaStreetView,
-  FaTwitter,
   FaWhatsapp,
 } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
+import { ManageConsentButton } from "./CookieConsent";
 import { CONTACT, FOOTER_MENUS, LEGAL_LINKS } from "./data";
 
 type IconItem = { icon: ReactNode; title: string; href?: string; text?: ReactNode };
@@ -31,7 +32,7 @@ const ICON_ITEMS: IconItem[] = [
   },
   { icon: <FaStreetView />, title: "Street view", href: CONTACT.streetViewUrl },
   { icon: <FaLinkedinIn />, title: "Linkedin", href: CONTACT.linkedin },
-  { icon: <FaTwitter />, title: "Twitter", href: CONTACT.twitter },
+  { icon: <FaXTwitter />, title: "X (Twitter)", href: CONTACT.x },
   { icon: <FaFacebookF />, title: "Facebook", href: CONTACT.facebook },
 ];
 
@@ -101,6 +102,9 @@ export function Footer() {
                 <Link href={link.href}>{link.label}</Link>
               </li>
             ))}
+            <li>
+              <ManageConsentButton className="bx-footer-consent" />
+            </li>
           </ul>
         </div>
       </div>

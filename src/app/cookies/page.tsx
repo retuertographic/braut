@@ -4,7 +4,8 @@ import {
   breadcrumbJsonLd,
   pageMetadata,
 } from "@/components/sites/brautasesores/seo";
-import { COOKIES_HTML } from "@/components/sites/brautasesores/legal/content";
+import { ManageConsentButton } from "@/components/sites/brautasesores/CookieConsent";
+import { COOKIES_HTML, COOKIES_USED_HTML } from "@/components/sites/brautasesores/legal/content";
 import { LegalPage } from "@/components/sites/brautasesores/legal/LegalPage";
 
 export const metadata: Metadata = pageMetadata({
@@ -20,7 +21,11 @@ export default function Page() {
       <JsonLd
         data={breadcrumbJsonLd([{ name: "Cookies", path: "/cookies" }])}
       />
-      <LegalPage title="Política de cookies" html={COOKIES_HTML} />
+      <LegalPage title="Política de cookies" html={`${COOKIES_HTML} <p>&nbsp;</p> ${COOKIES_USED_HTML}`}>
+        <p className="bxl-consent">
+          <ManageConsentButton className="bx-btn-send" />
+        </p>
+      </LegalPage>
     </>
   );
 }

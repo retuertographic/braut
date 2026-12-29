@@ -103,7 +103,7 @@ export function organizationJsonLd() {
           },
         ],
         areaServed: { "@type": "Country", name: "España" },
-        sameAs: [CONTACT.linkedin, CONTACT.twitter, CONTACT.facebook],
+        sameAs: [CONTACT.linkedin, CONTACT.x, CONTACT.facebook],
       },
       {
         "@type": "WebSite",

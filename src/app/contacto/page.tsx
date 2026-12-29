@@ -12,9 +12,9 @@ import {
   FaLinkedinIn,
   FaRegClock,
   FaStreetView,
-  FaTwitter,
   FaWhatsapp,
 } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
 import { ContactForm } from "@/components/sites/brautasesores/ContactForm";
 import { CONTACT } from "@/components/sites/brautasesores/data";
 import { OsmMap } from "@/components/sites/brautasesores/OsmMap";
@@ -77,9 +77,9 @@ const INFO: InfoItem[] = [
     external: true,
   },
   {
-    icon: <FaTwitter />,
-    title: "Twitter",
-    href: CONTACT.twitter,
+    icon: <FaXTwitter />,
+    title: "X (Twitter)",
+    href: CONTACT.x,
     external: true,
   },
   {
