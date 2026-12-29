@@ -1306,7 +1306,7 @@ html[data-consent="dismissed"] [data-consent-banner="ssr"] {
 .bx-form-box {
   padding: 35px;
   background: #fff;
-  color: #c5c5c5;
+  color: #383838;
 }
 
 .bx-form {
@@ -1402,7 +1402,7 @@ textarea.bx-input {
 }
 
 .bx-form-check a {
-  color: #c5c5c5;
+  text-decoration: underline;
 }
 
 .bx-form-submit {
